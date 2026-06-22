@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Список задач{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <h2>Список задач</h2>
+        <a class="button" href="{{ url_for('add_task') }}">+ Новая задача</a>
+    </div>
+
+    {% if tasks %}
+        <div class="tasks">
+            {% for task in tasks %}
+                <article class="task-card">
+                    <div class="task-main">
+                        <h3>{{ task['title'] }}</h3>
+                        <p>{{ task['description'] or 'Описание не добавлено.' }}</p>
+                        <span class="status {{ 'done' if task['status'] == 'Готово' else 'new' }}">
+                            {{ task['status'] }}
+                        </span>
+                    </div>
+
+                    <div class="task-actions">
+                        <form action="{{ url_for('toggle_status', task_id=task['id']) }}" method="post">
+                            <button type="submit">Сменить статус</button>
+                        </form>
+                        <form action="{{ url_for('delete_task', task_id=task['id']) }}" method="post">
+                            <button type="submit" class="danger">Удалить</button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Пока задач нет. Добавьте первую запись и проверьте, как проект работает с базой данных.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
